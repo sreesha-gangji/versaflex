@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>VERSAFLEX</title>
+
+  <style>
+    *, *::before, *::after {box-sizing: border-box; margin: 0; padding: 0;}
+    html {scroll-behavior: smooth;}
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      line-height: 1.6;
+      background: #fff;
+      color: #111;
+    }
+
+    /* Company title */
+    .company-title {
+      text-align: center;
+      font-size: 2.5rem;
+      font-weight: bold;
+      padding: 30px 0 10px;
+    }
+
+    /* Navbar */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 30px;
+      background: #fff;
+      box-shadow: 0 2px 6px rgba(0,0,0,.08);
+    }
+    nav ul {
+      display: flex;
+      gap: 25px;
+      list-style: none;
+    }
+    nav a {
+      text-decoration: none;
+      color: inherit;
+      font-weight: 600;
+    }
+    #darkmode {
+      padding: 6px 12px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    /* Sections */
+    section {
+      max-width: 1000px;
+      margin: auto;
+      padding: 60px 20px;
+    }
+
+    /* Slideshow */
+    header.slideshow {
+      position: relative;
+      max-width: 100%;
+      overflow: scroll;
+    }
+
+    .slides img {
+      width: 100%;
+      display: none;
+      object-fit: contain;
+      min-height: 340px;
+    }
+    .slides img.active {
+      display: block;
+      animation: fade 0.2s ease;
+    }
+    @keyframes fade {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+
+    .dots {
+      position: absolute;
+      bottom: 12px;
+      left: 50%;
+      display: flex;
+      gap: 8px;
+      transform: translateX(-50%);
+    }
+    .dots button {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: none;
+      background: #ccc;
+      cursor: pointer;
+    }
+    .dots button.active {background: #007bff;}
+    body.dark-mode .dots button {background: #666;}
+    body.dark-mode .dots button.active {background: #4c9aff;}
+
+    body.dark-mode .caption {background: rgba(255, 255, 255, .12);}
+
+    /* About section layout */
+    .about-container {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 30px;
+    }
+    .about-container .gif {
+      flex: 1;
+      min-width: 250px;
+    }
+    .about-container .gif img {
+      width: 100%;
+      max-width: 400px;
+      border-radius: 10px;
+    }
+    .about-container .text {
+      flex: 2;
+    }
+
+    /* Services */
+    .service-card {
+      margin-bottom: 40px;
+    }
+    .service-card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 10px;
+      color: #007bff;
+    }
+    .service-card p {
+      text-align: justify;
+    }
+
+    /* Contact Info */
+    .contact-box {
+      background: #f7f9ff;
+      border: 1px solid #e0e7ff;
+      border-radius: 8px;
+      padding: 25px;
+      text-align: center;
+    }
+    .contact-box h3 {margin-bottom: 15px;}
+    .contact-box p {margin-bottom: 8px;}
+    .contact-box a {color: #007bff; text-decoration: none;}
+    body.dark-mode .contact-box {
+      background: #1e1e1e;
+      border-color: #333;
+      color: #fff;
+    }
+    body.dark-mode .contact-box a {
+      color: #4c9aff;
+    }
+
+    /* Scroll-to-top */
+    #scrollTopBtn {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      display: none;
+      z-index: 1001;
+      font-size: 20px;
+      border: none;
+      border-radius: 50%;
+      padding: 10px 15px;
+      background: #007bff;
+      color: #fff;
+      cursor: pointer;
+    }
+
+    /* Dark mode styles */
+    body.dark-mode {
+      background: #121212;
+      color: #e4e4e4;
+    }
+    body.dark-mode nav {
+      background: #1e1e1e;
+    }
+    body.dark-mode #scrollTopBtn,
+    body.dark-mode #darkmode {
+      background: #444;
+      color: #fff;
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Company Title -->
+  <div class="company-title">VERSAFLEX</div>
+
+  <!-- Navbar -->
+  <nav>
+    <ul>
+      <li><a href="#about">About Us</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button id="darkmode" aria-pressed="false">Light Mode</button>
+  </nav>
+
+  <!-- Slideshow -->
+  <header class="slideshow">
+    <div class="slides">
+      <img src="slide1.png" alt="slide1" class="active">
+      <img src="slide2.png" alt="slide2">
+      <img src="slide3.png" alt="slide3">
+      <img src="slide4.png" alt="slide4">
+      <img src="slide5.png" alt="slide5">
+    </div>
+    <div class="caption"></div>
+    <div class="dots"></div>
+  </header>
+
+  <!-- About Us Section with GIF -->
+  <section id="about">
+    <h2>About Us</h2>
+    <div class="about-container">
+      <div class="gif">
+        <img src="coding.gif" alt="Coding GIF">
+      </div>
+      <div class="text">
+        <p>
+          At <strong>VersaFlex</strong>, we are a team of passionate professionals dedicated to making a difference in the world. Founded as a startup, we have grown into a dynamic force in the industry, redefining what's possible every day. Our mission is to transform the way businesses operate. We strive to bring innovation to the forefront by embracing cutting-edge technologies and implementing forward-thinking strategies. Our vision is to make a positive impact not only on our clients but on the industry as a whole.<br><br>
+          VersaFlex began as a humble startup, and our journey has been nothing short of remarkable. From our early days of dreaming big to our present as a dynamic player in the industry, we've consistently pushed the envelope and challenged ourselves to do better. We're excited about the future, and we invite you to be a part of it. Whether you're a client, a partner, or someone looking to join our team, we look forward to the possibility of working with you.<br><br>
+          Thank you for considering us as your trusted partner. Let's embark on this journey of innovation and excellence together.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services">
+    <h2>Our Services</h2>
+    <div class="service-card">
+      <h3>ISO Conversion Tool</h3>
+      <p>ISO 2022 messages are typically formatted in XML, but some legacy systems or protocols might use different formats. Conversion tools can help translate ISO 2022 messages into other formats, such as SWIFT MT (Message Type) messages or proprietary message formats vice versa.</p>
+    </div>
+    <div class="service-card">
+      <h3>Reconciliation Tool</h3>
+      <p>A Bank Inward and Outward Transactions Reconciliation Tool is a software application used by banks to reconcile and manage financial transactions between different branches of the same bank. The primary purpose of this tool is to ensure accuracy and consistency in the financial records of the bank by reconciling incoming and outgoing transactions among its various branches.</p>
+    </div>
+    <div class="service-card">
+      <h3>Innovation & Consulting</h3>
+      <p>Strategic consulting to modernize processes, integrate new technologies, and craft roadmaps that keep you ahead in a rapidly evolving landscape.</p>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <h2>Contact Us</h2>
+    <div class="contact-box">
+      <h3>We’d love to hear from you</h3>
+      <p>Email: <a href="mailto:contact@versaflex.in">contact@versaflex.in</a></p>
+      <p>Phone: <a href="tel:+917842697024">+91 78426 97024</a></p>
+      <p>© 2025 VERSAFLEX INDIA PRIVATE LIMITED. All rights reserved.</p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer style="background:#f1f1f1;padding:25px 15px;text-align:center;font-size:.9rem">
+    © 2025 VERSAFLEX INDIA PRIVATE LIMITED.
+  </footer>
+
+  <button id="scrollTopBtn" title="Go to top">↑</button>
+
+  <!-- JS -->
+  <script>
+    // Dark Mode Toggle
+    const toggle = document.getElementById('darkmode');
+
+    toggle.onclick = () => {
+      document.body.classList.toggle('dark-mode');
+      const isDark = document.body.classList.contains('dark-mode');
+      toggle.textContent = isDark ? "Dark Mode" : "Light Mode";
+      toggle.setAttribute('aria-pressed', isDark);
+    };
+
+    window.onload = () => {
+      const isDark = document.body.classList.contains('dark-mode');
+      toggle.textContent = isDark ? "Dark Mode" : "Light Mode";
+    };
+
+    // Scroll To Top
+    const btn = document.getElementById('scrollTopBtn');
+    window.onscroll = () => {
+      document.documentElement.scrollTop > 120
+        ? btn.style.display = 'block'
+        : btn.style.display = 'none';
+    };
+    btn.onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    // Slideshow
+    (function () {
+      const imgs = document.querySelectorAll('.slides img');
+      const dotsBox = document.querySelector('.dots');
+      let idx = 0, timer;
+
+      imgs.forEach((_, i) => {
+        const b = document.createElement('button');
+        if (i === 0) b.classList.add('active');
+        b.onclick = () => show(i, true);
+        dotsBox.appendChild(b);
+      });
+
+      function show(n, manual = false) {
+        imgs[idx].classList.remove('active');
+        dotsBox.children[idx].classList.remove('active');
+        idx = n;
+        imgs[idx].classList.add('active');
+        dotsBox.children[idx].classList.add('active');
+        if (manual) reset();
+      }
+
+      function next() { show((idx + 1) % imgs.length); }
+      function reset() { clearInterval(timer); timer = setInterval(next, 6000); }
+
+      show(0); reset();
+
+      let startX = 0;
+      imgs[0].parentElement.addEventListener('touchstart', e => startX = e.touches[0].clientX);
+      imgs[0].parentElement.addEventListener('touchend', e => {
+        const diff = e.changedTouches[0].clientX - startX;
+        if (Math.abs(diff) > 40) diff < 0 ? next() : show((idx - 1 + imgs.length) % imgs.length, true);
+      });
+    })();
+  </script>
+
+</body>
+</html>
